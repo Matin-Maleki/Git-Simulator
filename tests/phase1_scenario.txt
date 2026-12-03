@@ -1,0 +1,23 @@
+
+git config user.name "Phase One Student"
+git config user.email "student@example.com"
+mkdir demo
+cd demo
+git init
+mkdir src
+touch README.txt
+echo "first line" > README.txt
+cd src
+touch main.cpp
+echo "int main() {}" > main.cpp
+git add .
+cd ..
+git add README.txt
+git status
+git commit -m "feat(repository): create initial project snapshot"
+echo "second line" >> README.txt
+git status
+git add README.txt
+git commit -m "feat(repository): update project readme"
+git log
+exit
