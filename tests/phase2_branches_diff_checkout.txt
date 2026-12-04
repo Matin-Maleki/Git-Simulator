@@ -1,0 +1,28 @@
+git config user.name "Phase Two Tester"
+git config user.email "phase2@example.com"
+git init
+echo "old first" > a.txt
+echo "old second" >> a.txt
+git add a.txt
+git commit -m "base snapshot"
+git branch feature
+touch keep.txt
+echo "new first" > a.txt
+echo "old second" >> a.txt
+echo "new third" >> a.txt
+git diff a.txt
+git add a.txt
+git commit -m "main update"
+git checkout feature
+cat a.txt
+git status
+ls
+git status
+git checkout main
+git checkout 1
+git status
+git commit -m "detached commit must fail"
+git checkout main
+git branch -d feature
+git branch
+exit

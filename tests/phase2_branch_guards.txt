@@ -1,0 +1,24 @@
+git config user.name "Phase Two Tester"
+git config user.email "phase2@example.com"
+git init
+echo "base" > guarded.txt
+git add guarded.txt
+git commit -m "base"
+git branch feature
+echo "dirty working tree" > guarded.txt
+git checkout feature
+echo "base" > guarded.txt
+git checkout feature
+echo "staged content" > guarded.txt
+git add guarded.txt
+git checkout main
+git reset guarded.txt
+echo "base" > guarded.txt
+git checkout main
+git branch 123
+git branch -d main
+git checkout missing-branch
+git checkout 999
+git branch -d feature
+git branch
+exit

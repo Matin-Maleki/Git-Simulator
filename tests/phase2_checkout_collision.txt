@@ -1,0 +1,17 @@
+git config user.name "Phase Two Tester"
+git config user.email "phase2@example.com"
+git init
+echo "seed" > seed.txt
+git add seed.txt
+git commit -m "initial commit"
+git branch topic
+git checkout topic
+echo "tracked in topic" > collision.txt
+git add collision.txt
+git commit -m "add collision file"
+git checkout main
+echo "untracked must survive" > collision.txt
+git checkout topic
+cat collision.txt
+git status
+exit
