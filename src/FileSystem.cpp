@@ -354,6 +354,78 @@ bool FileSystem::readFileAbsolute(const std::string& absolutePath,
     return true;
 }
 
+void FileSystem::writeFileAbsolute(const std::string& absolutePath,
+                                  const std::vector<std::string>& lines) {
+    if (absolutePath.empty() || absolutePath[0] != '/') {
+        throw std::string("An absolute file path is required.");
+    }
+    const std::vector<std::string> parts = splitAbsolutePath(absolutePath);
+    if (parts.empty() || !isValidName(parts.back())) {
+        throw std::string("Invalid absolute file path: ") + absolutePath;
+    }
+
+    std::vector<std::string> parentParts(parts.begin(), parts.end() - 1);
+    Directory* parent = &root_;
+    for (std::size_t i = 0; i < parentParts.size(); ++i) {
+        for (std::size_t f = 0; f < parent->files.size(); ++f) {
+            if (parent->files[f].name == parentParts[i]) {
+                throw std::string("A file blocks directory path: ") + absolutePath;
+            }
+        }
+        Directory* next = 0;
+        for (std::size_t d = 0; d < parent->directories.size(); ++d) {
+            if (parent->directories[d].name == parentParts[i]) {
+                next = &parent->directories[d];
+                break;
+            }
+        }
+        if (next == 0) {
+            Directory newDirectory;
+            newDirectory.name = parentParts[i];
+            parent->directories.push_back(newDirectory);
+            next = &parent->directories.back();
+        }
+        parent = next;
+    }
+
+    const std::string fileName = parts.back();
+    for (std::size_t d = 0; d < parent->directories.size(); ++d) {
+        if (parent->directories[d].name == fileName) {
+            throw std::string("A directory blocks file path: ") + absolutePath;
+        }
+    }
+    for (std::size_t f = 0; f < parent->files.size(); ++f) {
+        if (parent->files[f].name == fileName) {
+            parent->files[f].lines = lines;
+            return;
+        }
+    }
+
+    File file;
+    file.name = fileName;
+    file.lines = lines;
+    parent->files.push_back(file);
+}
+
+bool FileSystem::removeFileAbsolute(const std::string& absolutePath) {
+    const std::vector<std::string> parts = splitAbsolutePath(absolutePath);
+    if (parts.empty()) {
+        return false;
+    }
+    std::vector<std::string> parentParts(parts.begin(), parts.end() - 1);
+    Directory* parent = findDirectory(parentParts);
+    if (parent == 0) {
+        return false;
+    }
+    for (std::size_t i = 0; i < parent->files.size(); ++i) {
+        if (parent->files[i].name == parts.back()) {
+            parent->files.erase(parent->files.begin() + static_cast<long>(i));
+            return true;
+        }
+    }
+    return false;
+}
+
 void FileSystem::collectRecursively(const Directory& directory,
                                     const std::string& prefix,
                                     std::vector<FileSnapshot>& result) {

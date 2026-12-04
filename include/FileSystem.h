@@ -39,6 +39,9 @@ public:
     bool directoryExistsAbsolute(const std::string& absolutePath) const;
     bool readFileAbsolute(const std::string& absolutePath,
                           std::vector<std::string>& lines) const;
+    void writeFileAbsolute(const std::string& absolutePath,
+                           const std::vector<std::string>& lines);
+    bool removeFileAbsolute(const std::string& absolutePath);
     std::vector<FileSnapshot> collectFiles(const std::string& absoluteDirectory) const;
 
     static bool isValidName(const std::string& name);
