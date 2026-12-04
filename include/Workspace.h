@@ -18,6 +18,20 @@ struct RepositoryStatus {
     std::vector<StatusItem> untracked;
 
     bool isClean() const;
+    bool hasUncommittedTrackedChanges() const;
+};
+
+enum MergeKind {
+    MERGE_ALREADY_UP_TO_DATE,
+    MERGE_FAST_FORWARD,
+    MERGE_AUTO_COMMITTED,
+    MERGE_CONFLICTS
+};
+
+struct MergeResult {
+    MergeKind kind;
+    int commitId;
+    std::vector<std::string> messages;
 };
 
 class Workspace {
@@ -42,6 +56,16 @@ public:
     bool commit(const std::string& message, const std::string& date, int& newId);
     RepositoryStatus status() const;
 
+    std::vector<Branch> listBranches() const;
+    void createBranch(const std::string& name);
+    void deleteBranch(const std::string& name);
+    bool checkoutBranch(const std::string& name);
+    void checkoutCommit(int commitId);
+    void diffFile(const std::string& fileName,
+                  std::vector<std::string>& output) const;
+    MergeResult mergeBranch(const std::string& branchName,
+                            const std::string& date);
+
 private:
     FileSystem fileSystem_;
     std::vector<Repository> repositories_;
@@ -57,6 +81,7 @@ private:
                                       const std::string& path);
     static bool sameSnapshot(const std::vector<FileSnapshot>& left,
                              const std::vector<FileSnapshot>& right);
+    static bool sameFile(const FileSnapshot* left, const FileSnapshot* right);
     static void sortSnapshots(std::vector<FileSnapshot>& files);
     static void upsertSnapshot(std::vector<FileSnapshot>& files,
                                const FileSnapshot& entry);
@@ -65,6 +90,17 @@ private:
     static bool relativePathWithin(const std::string& path,
                                    const std::string& directoryPrefix);
     static void sortStatusItems(std::vector<StatusItem>& items);
+
+    void requireCleanTrackedWorktree(const Repository& repository) const;
+    void checkUntrackedCollisions(const Repository& repository,
+                                  const std::vector<FileSnapshot>& destination) const;
+    void applySnapshot(const Repository& repository,
+                       const std::vector<FileSnapshot>& destination);
+    static FileSnapshot mergeFileLines(const FileSnapshot* base,
+                                       const FileSnapshot* ours,
+                                       const FileSnapshot* theirs,
+                                       const std::string& branchName,
+                                       bool& conflict);
 };
 
 #endif
