@@ -1,0 +1,32 @@
+git config user.name "Phase Two Tester"
+git config user.email "phase2@example.com"
+git init
+echo "common line" > conflict.txt
+echo "stable line" >> conflict.txt
+git add conflict.txt
+git commit -m "common base"
+git branch feature
+echo "main version" > conflict.txt
+echo "stable line" >> conflict.txt
+git add conflict.txt
+git commit -m "main edit"
+git checkout feature
+echo "feature version" > conflict.txt
+echo "stable line" >> conflict.txt
+git add conflict.txt
+git commit -m "feature edit"
+git checkout main
+git merge feature
+cat conflict.txt
+git status
+git checkout feature
+git merge feature
+git commit -m "must not commit unresolved"
+echo "resolved version" > conflict.txt
+echo "stable line" >> conflict.txt
+git add conflict.txt
+git commit -m "resolve content conflict"
+git status
+git merge feature
+git log
+exit
