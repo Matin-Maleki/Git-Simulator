@@ -1,0 +1,23 @@
+git config user.name "Phase Two Tester"
+git config user.email "phase2@example.com"
+git init
+echo "base version" > data.txt
+git add data.txt
+git commit -m "common base"
+git branch feature
+rm data.txt
+git add data.txt
+git commit -m "delete on main"
+git checkout feature
+echo "modified version" > data.txt
+git add data.txt
+git commit -m "modify on feature"
+git checkout main
+git merge feature
+cat data.txt
+git status
+git add data.txt
+git commit -m "resolve modify delete"
+git merge feature
+git status
+exit
