@@ -1,0 +1,23 @@
+git config user.name "Phase Two Tester"
+git config user.email "phase2@example.com"
+git init
+echo "base" > same.txt
+git add same.txt
+git commit -m "common base"
+git branch feature
+echo "main version" > same.txt
+git add same.txt
+git commit -m "main edit"
+git checkout feature
+echo "feature version" > same.txt
+git add same.txt
+git commit -m "feature edit"
+git checkout main
+git merge feature
+echo "main version" > same.txt
+git add same.txt
+git commit -m "resolve by keeping HEAD version"
+git status
+git merge feature
+git log
+exit
