@@ -3,9 +3,9 @@ CXXFLAGS ?= -std=c++11 -Wall -Wextra -pedantic -O2
 CPPFLAGS ?= -Iinclude
 
 SOURCES = src/main.cpp src/FileSystem.cpp src/Repository.cpp src/Workspace.cpp src/CommandProcessor.cpp
-TARGET = phase1-git-simulator
+TARGET = phase2-git-simulator
 
-.PHONY: all clean
+.PHONY: all clean test
 
 all: $(TARGET)
 
@@ -13,4 +13,7 @@ $(TARGET): $(SOURCES) include/FileSystem.h include/Repository.h include/Workspac
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(SOURCES) -o $(TARGET)
 
 clean:
-	rm -f $(TARGET)
+	rm -f $(TARGET) phase1-git-simulator phase1-git-simulator.exe phase2-git-simulator.exe
+
+test: all
+	bash tests/phase2_smoke_test.sh
