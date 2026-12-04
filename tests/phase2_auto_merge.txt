@@ -1,0 +1,24 @@
+git config user.name "Phase Two Tester"
+git config user.email "phase2@example.com"
+git init
+echo "line one" > shared.txt
+echo "line two" >> shared.txt
+git add shared.txt
+git commit -m "common base"
+git branch feature
+echo "main line one" > shared.txt
+echo "line two" >> shared.txt
+git add shared.txt
+git commit -m "change first line on main"
+git checkout feature
+echo "line one" > shared.txt
+echo "feature line two" >> shared.txt
+git add shared.txt
+git commit -m "change second line on feature"
+git checkout main
+git merge feature
+cat shared.txt
+git status
+git merge feature
+git log
+exit
